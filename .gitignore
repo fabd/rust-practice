@@ -1,1 +1,4 @@
 /target
+
+# local files, small tests that dont need tracking
+__*
