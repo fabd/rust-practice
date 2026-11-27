@@ -12,6 +12,9 @@ fn main() {
                  c.to_string().as_bytes());
     }
 
+    let c: u8 = '0' as u8;
+    println!("let c: u8 = '0' as u8  =>  {c:?}");
+
     // let x: u32 = 42;
     // let sx = x.to_string();
     // println!("x en string = {} {}", sx, sx.len());
