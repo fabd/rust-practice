@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+#
+#  Check the compiled code in assembler.
+#
+#    ./compile_to_asm src/bin/file.rs       => outputs  file.s
+#
+set -euo pipefail
+cd "$(dirname "$0")"
+
+if [ $# -lt 1 ]; then
+  echo "compile_toasm src/bin/lesson.rs    =>  lesson.s"
+  exit 0
+fi
+
+name="$(basename "${1%.rs}")"
+
+if [ ! -f "src/bin/$name.rs" ]; then
+  echo "no such lesson: src/bin/$name.rs" >&2
+  exit 1
+fi
+
+# this does not handle extra crates
+# rustc -O --emit asm -o folded.s src/bin/folded.rs
+
+# Colorize only when stdout is a terminal, so piping the output stays clean
+if [ -t 1 ]; then
+  green="$(tput setaf 2)"
+  reset="$(tput sgr0)"
+else
+  green=""
+  reset=""
+fi
+
+# this handles dependencies  ==>  target/release/deps/$name.s
+cargo rustc --release --bin "$name" -- --emit asm
+
+# set -e aborts above if cargo failed, but cargo also exits 0 when the build was
+# already fresh - and --emit only produces output when a compilation really runs
+out="target/release/deps/$name.s"
+if [ -f "$out" ]; then
+    echo "${green}  Emitted asm to $out${reset}"
+else
+    echo "cargo was up to date, no asm emitted - touch src/bin/$name.rs to force it" >&2
+    exit 1
+fi
