@@ -2,7 +2,7 @@ const T_YELLOW_TAG: &str = "\x1b[30;43m";
 const T_RESET: &str = "\x1b[0m";
 
 fn print_tag(message: &str) {
-    println!("  {T_YELLOW_TAG} {message} {T_RESET}");
+    println!("\n  {T_YELLOW_TAG} {message} {T_RESET}");
 }
 
 fn main() {
@@ -48,4 +48,26 @@ fn main() {
     let can_enter = is_adult || has_permission;
     let is_minor = !is_adult;
     println!("adult: {is_adult}, can enter: {can_enter}, minor: {is_minor}");
+
+    print_tag("Chars");
+    let letter = 'z';
+    let digit = '7';
+    let crab = '🦀';
+    let accented = 'é';
+    println!("{letter} {digit} {crab} {accented}");
+    println!("{}", digit.is_ascii_digit());
+    println!("{}", letter.to_ascii_uppercase());
+    println!("{}", std::mem::size_of::<char>());
+
+    print_tag("Numbers");
+    let x: i32 = -128;
+    let y: f64 = 2.0;
+    println!("{} {}", x.unsigned_abs(), x.pow(2));
+    println!("{} {:.3}", y.sqrt(), y.powf(0.5));
+    println!("{} {}", 7.5_f64.floor(), 7.5_f64.round());
+    println!("{}", 3.max(8));
+
+    let code = 'A' as u32;
+    let next = (code + 1) as char;
+    println!("{code} {next}");
 }
