@@ -1,9 +1,4 @@
-const T_YELLOW_TAG: &str = "\x1b[30;43m";
-const T_RESET: &str = "\x1b[0m";
-
-fn print_tag(message: &str) {
-    println!("\n  {T_YELLOW_TAG} {message} {T_RESET}");
-}
+use rust_practice::print_tag;
 
 fn main() {
     println!("u8:  {} to {}", u8::MIN, u8::MAX);
@@ -66,8 +61,4 @@ fn main() {
     println!("{} {:.3}", y.sqrt(), y.powf(0.5));
     println!("{} {}", 7.5_f64.floor(), 7.5_f64.round());
     println!("{}", 3.max(8));
-
-    let code = 'A' as u32;
-    let next = (code + 1) as char;
-    println!("{code} {next}");
 }
