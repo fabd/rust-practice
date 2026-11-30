@@ -1,0 +1,6 @@
+{
+  // Make rust-analyzer replace `cargo check` with `cargo clippy`,
+  //  which is a superset — all the normal compiler errors plus clippy's
+  //  ~750 extra style/correctness lints.
+  "rust-analyzer.check.command": "clippy"
+}

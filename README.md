@@ -72,10 +72,16 @@ You can study in depth and even ask Claude to explain how the asm line by line m
 ./compile_to_asm src/bin/file.rs add_bonus --dev --rust
 ```
 
-**VS Code extensions** for asm:
+## VS Code Setup
 
-- x86 and x86_64 Assembly (syntax highlighting)
-- NASM Code Lens
+Extensions:
+
+- 📦 **rust-analyzer** : the main Rust language extension, code completion, docs etc.\
+Note `.vscode/settings.json` makes **rust-analyzer** replace `cargo check` with `cargo clippy`, which is a superset - all the normal compiler errors plus clippy's ~750 extra style/correctness lints.
+- 📦 **x86 and x86_64 Assembly** : syntax highlighting for asm outputs
+- 📦 NASM Code Lens
+
+
 
 ## F.A.Q
 
