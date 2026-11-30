@@ -22,7 +22,6 @@ fn main() {
     let c = count_vowels("string literal");
     println!("\"string literal\" = {c} vowels");
 
-    let xx = phrase.chars();
     let ptrp = &phrase;
     let xx = (*ptrp).chars();
     println!("ptrp.chars = {:?}", xx);
@@ -36,6 +35,36 @@ fn main() {
     shorten(&mut headline);
 
     println!("{score} {headline}");
+
+    // String and &str
+    let mut coolstr = "cooltool".to_string();
+    coolstr.push('🌸');
+    println!("coolstr = {coolstr:?}");
+
+    // String to &str
+    let mut name = String::from("Fabrice");
+    let name_str = name.as_str();
+    println!(
+        "String to &str {:p} vs {:p}",
+        name.as_ptr(),
+        name_str.as_ptr()
+    );
+    println!("same buffer? {}", name.as_ptr() == name_str.as_ptr());
+
+    print_tag("&String as argument");
+    let owned = String::from("Grace Brewster Hopper");
+    println!("{}", initials(&owned));
+    println!("{}", initials("Ada Lovelace"));
+}
+
+fn initials(full_name: &str) -> String {
+    let mut result = String::new();
+    for word in full_name.split_whitespace() {
+        if let Some(first) = word.chars().next() {
+            result.push(first);
+        }
+    }
+    result
 }
 
 fn count_vowels(text: &str) -> usize {
