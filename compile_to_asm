@@ -2,44 +2,73 @@
 #
 #  Check the compiled code in assembler.
 #
-#    ./compile_to_asm src/bin/file.rs       => outputs  file.s
+#    ./compile_to_asm src/bin/file.rs              => every function, into __asm.s
+#    ./compile_to_asm src/bin/file.rs add_bonus    => just that one
+#    
+#  Flags
+#    --dev      dev build, avoid inlined functions 
+#    --rust     add comments showing the corresponding Rust code
+#
+#  Uses cargo-asm (cargo install cargo-show-asm), which demangles the symbol
+#  names, emits Intel syntax and strips the assembler directives for us.
 #
 set -euo pipefail
 cd "$(dirname "$0")"
 
+out="__asm.s"            # __* is gitignored
+profile="--release"      # cargo asm's own default, spelled out for clarity
+filter=""
+extra=()
+
 if [ $# -lt 1 ]; then
-  echo "compile_toasm src/bin/lesson.rs    =>  lesson.s"
+  echo "compile_to_asm src/bin/lesson.rs [function] [--dev] [--rust]   =>  $out"
   exit 0
 fi
 
 name="$(basename "${1%.rs}")"
+shift
 
 if [ ! -f "src/bin/$name.rs" ]; then
   echo "no such lesson: src/bin/$name.rs" >&2
   exit 1
 fi
 
-# this does not handle extra crates
-# rustc -O --emit asm -o folded.s src/bin/folded.rs
+# first bare word is the function to narrow down to, anything starting with a
+# dash is handed straight to cargo asm
+for arg in "$@"; do
+  case "$arg" in
+    --dev|--release) profile="$arg" ;;
+    -*)              extra+=("$arg") ;;
+    *)               filter="$arg" ;;
+  esac
+done
 
-# Colorize only when stdout is a terminal, so piping the output stays clean
-if [ -t 1 ]; then
-  green="$(tput setaf 2)"
-  reset="$(tput sgr0)"
-else
-  green=""
-  reset=""
+# with no function named, dump the lot - otherwise cargo asm just lists the
+# symbols it found and exits
+if [ -z "$filter" ]; then
+  extra+=(--everything)
 fi
 
-# this handles dependencies  ==>  target/release/deps/$name.s
-cargo rustc --release --bin "$name" -- --emit asm
-
-# set -e aborts above if cargo failed, but cargo also exits 0 when the build was
-# already fresh - and --emit only produces output when a compilation really runs
-out="target/release/deps/$name.s"
-if [ -f "$out" ]; then
-    echo "${green}  Emitted asm to $out${reset}"
+if [ -t 1 ]; then
+  green="$(tput setaf 2)"
+  yellow="$(tput setaf 3)"
+  reset="$(tput sgr0)"
 else
-    echo "cargo was up to date, no asm emitted - touch src/bin/$name.rs to force it" >&2
-    exit 1
+  green="" yellow="" reset=""
+fi
+
+# asm goes to stdout, cargo's diagnostics and the symbol list go to stderr
+if cargo asm -q --bin "$name" "$profile" ${filter:+"$filter"} "${extra[@]}" > "$out"; then
+  echo "${green}  Emitted $(wc -l < "$out" | tr -d ' ') lines of asm to $out${reset}"
+else
+  status=$?
+  rm -f "$out"
+  if [ -n "$filter" ] && [ "$profile" = "--release" ]; then
+    {
+      echo "${yellow}  '$filter' has no symbol in the release build - small functions get"
+      echo "  inlined into their caller and never emitted. try --dev, or mark it"
+      echo "  #[no_mangle] #[inline(never)] pub to keep it in release.${reset}"
+    } >&2
+  fi
+  exit $status
 fi
