@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 #
-#  Check the compiled code in assembler.
+#  Check the compiled code in assembler
 #
-#    ./compile_to_asm src/bin/file.rs              => every function, into __asm.s
-#    ./compile_to_asm src/bin/file.rs add_bonus    => just that one
+#    tools/compile_to_asm src/bin/file.rs              => every function
+#    tools/compile_to_asm src/bin/file.rs add_bonus    => just that one
+#
+#  Output
+#
+#    __asm.s
 #    
 #  Flags
 #    --dev      dev build, avoid inlined functions 
@@ -13,7 +17,7 @@
 #  names, emits Intel syntax and strips the assembler directives for us.
 #
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 out="__asm.s"            # __* is gitignored
 profile="--release"      # cargo asm's own default, spelled out for clarity
@@ -21,7 +25,7 @@ filter=""
 extra=()
 
 if [ $# -lt 1 ]; then
-  echo "compile_to_asm src/bin/lesson.rs [function] [--dev] [--rust]   =>  $out"
+  echo "tools/compile_to_asm src/bin/lesson.rs [function] [--dev] [--rust]   =>  $out"
   exit 0
 fi
 
@@ -67,7 +71,7 @@ else
     {
       echo "${yellow}  '$filter' has no symbol in the release build - small functions get"
       echo "  inlined into their caller and never emitted. try --dev, or mark it"
-      echo "  #[no_mangle] #[inline(never)] pub to keep it in release.${reset}"
+      echo "  #[unsafe(no_mangle)] #[inline(never)] pub to keep it in release.${reset}"
     } >&2
   fi
   exit $status

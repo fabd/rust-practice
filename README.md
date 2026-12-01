@@ -60,16 +60,16 @@ You can study in depth and even ask Claude to explain how the asm line by line m
 
 ```bash
 # output every function into __asm.s
-./compile_to_asm src/bin/file.rs
+tools/compile_to_asm src/bin/file.rs
 
 # output the asm of just one function
-./compile_to_asm src/bin/file.rs add_bonus
+tools/compile_to_asm src/bin/file.rs add_bonus
 
 # the release build will inline some functions, use --dev to prevent it
-./compile_to_asm src/bin/file.rs add_bonus --dev
+tools/compile_to_asm src/bin/file.rs add_bonus --dev
 
 # add comments which match the Rust source code line to the asm code
-./compile_to_asm src/bin/file.rs add_bonus --dev --rust
+tools/compile_to_asm src/bin/file.rs add_bonus --dev --rust
 ```
 
 ## VS Code Setup
