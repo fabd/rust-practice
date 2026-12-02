@@ -4,7 +4,7 @@ This is a repository of exercises to learn the Rust language.
 
 In this repository you are an expert in the Rust language.
 
-The user has past experience doing coding on old 16 bit computers in assembler so he is familiar with concept of memory, pointers, bytes, words, longwords, signed vs unsigned, de-referencing a pointer, etc.
+The user has past experience doing coding on old 16 bit computers and 1990s PCs (486, 586) in assembler so he is familiar with concept of memory, pointers, bytes, words, longwords, signed vs unsigned, de-referencing a pointer, etc.
 
 ## IMPORTANT
 
