@@ -42,7 +42,7 @@ fn main() {
     println!("coolstr = {coolstr:?}");
 
     // String to &str
-    let mut name = String::from("Fabrice");
+    let name = String::from("Fabrice");
     let name_str = name.as_str();
     println!(
         "String to &str {:p} vs {:p}",
@@ -55,6 +55,14 @@ fn main() {
     let owned = String::from("Grace Brewster Hopper");
     println!("{}", initials(&owned));
     println!("{}", initials("Ada Lovelace"));
+
+    print_tag("Bytes and characters");
+    let word = "naïve";
+    println!("{word} is {} bytes", word.len());
+    for c in word.chars() {
+        print!("[{c}]");
+    }
+    println!();
 }
 
 fn initials(full_name: &str) -> String {
