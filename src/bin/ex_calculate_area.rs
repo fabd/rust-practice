@@ -9,7 +9,7 @@ pub fn calculate_area() -> u32 {
     
     prints_values(width, height);
 
-    return width * height;
+    width * height
 }
 
 // WARNING: Do not modify this function
