@@ -16,15 +16,15 @@ dirs=(exercises/src/bin src/bin)
 
 if [ $# -eq 0 ]; then
     echo "usage: ./exercise <path-to-bin.rs | bin-name> [cargo args...] [-- program args...]" >&2
-    # echo >&2
-    # echo "available:" >&2
-    # for d in "${dirs[@]}"; do
-    #     [ -d "$d" ] || continue
-    #     for f in "$d"/*.rs; do
-    #         [ -e "$f" ] || continue
-    #         echo "  $f" >&2
-    #     done
-    # done
+    echo >&2
+    echo "available:" >&2
+    for d in "${dirs[@]}"; do
+        [ -d "$d" ] || continue
+        for f in "$d"/*.rs; do
+            [ -e "$f" ] || continue
+            echo "  $f" >&2
+        done
+    done
     exit 1
 fi
 

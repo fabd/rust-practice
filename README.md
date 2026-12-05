@@ -2,16 +2,16 @@
 
 Simple testing ground for learning Rust.
 
-Exercises from e.g. https://www.rustfinity.com/learn/rust-fundamentals/
+Lessons and exercises from https://www.rustfinity.com/learn/rust-fundamentals/
 
 This repo contains my own exercises. If you'd like to use it, simply clone the repo and delete all the `*.rs` files in `src/bin/`, as well as `src/lib.rs` to start over.
 
-## Writing exercises & running them
+## Lessons & exercises & running them
 
-Write exercises in `src/bin/`. Every exercise is a standalone `fn main()`:
+Write **lessons** in `src/bin/`. Each lesson is a standalone `fn main()`:
 
 ```rust
-// src/bin/example.rs
+// src/bin/string_push.rs
 fn main() {
     let mut greeting = String::from("Hello");
     greeting.push_str(", Popeye");
@@ -20,15 +20,18 @@ fn main() {
 }
 ```
 
-Use `lesson` to compile and run an exercise:
+Write **exercises** in `exercises/src/bin/`.
+
+Use `exercise` to compile and run a lesson or exercise:
 
 ```sh
-./lesson                 # list the lessons in src/bin/
-./lesson example         # cargo run --quiet --bin mutability
-./lesson example -- arg  # pass arg through to the lesson
+./exercise                            # list all lessons & exercises
+./exercise 01_mutability              # base filename without extension
+./exercise 01_mutability -- arg       # pass arguments
+./exercise src/bin/01_mutability.rs   # with full path
 ```
 
-## Sharing functions between exercises
+## Sharing functions between lessons
 
 Write functions in `src/lib.rs`, use the `pub` keyword:
 
@@ -41,9 +44,10 @@ pub fn print_tag(message: &str) {
 }
 ```
 
-Import into an exercise:
+Import into a lesson:
 
 ```rust
+// src/bin/lesson.rs
 // note `rust_practice` is the package name in Cargo.toml (with - replaced by _)
 use rust_practice::print_tag;
 
@@ -80,8 +84,6 @@ Extensions:
 Note `.vscode/settings.json` makes **rust-analyzer** replace `cargo check` with `cargo clippy`, which is a superset - all the normal compiler errors plus clippy's ~750 extra style/correctness lints.
 - 📦 **x86 and x86_64 Assembly** : syntax highlighting for asm outputs
 - 📦 NASM Code Lens
-
-
 
 ## F.A.Q
 
