@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Run an exercise or lesson binary by file path (or bare name).
+#
+#   ./exercise exercises/src/bin/sample.rs
+#   ./exercise sample
+#   ./exercise src/bin/11_collections.rs
+#   ./exercise sample --release -- arg1 arg2
+#
+# Anything after the file is passed to cargo; anything after `--` goes to the
+# program itself.
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+dirs=(exercises/src/bin src/bin)
+
+if [ $# -eq 0 ]; then
+    echo "usage: ./exercise <path-to-bin.rs | bin-name> [cargo args...] [-- program args...]" >&2
+    # echo >&2
+    # echo "available:" >&2
+    # for d in "${dirs[@]}"; do
+    #     [ -d "$d" ] || continue
+    #     for f in "$d"/*.rs; do
+    #         [ -e "$f" ] || continue
+    #         echo "  $f" >&2
+    #     done
+    # done
+    exit 1
+fi
+
+# Tolerate Windows-style backslashes from shell/explorer completion.
+target=$(printf '%s' "$1" | tr '\\' '/')
+shift
+
+if [ -f "$target" ]; then
+    path=$target
+else
+    # Bare name: look in the exercises crate first, then the lessons.
+    path=""
+    for d in "${dirs[@]}"; do
+        if [ -f "$d/${target%.rs}.rs" ]; then
+            path="$d/${target%.rs}.rs"
+            break
+        fi
+    done
+    if [ -z "$path" ]; then
+        echo "exercise: no such binary '$target'" >&2
+        exit 1
+    fi
+fi
+
+bin=$(basename "$path" .rs)
+
+case $path in
+    exercises/src/bin/*) pkg=exercises ;;
+    src/bin/*)           pkg=rust-practice ;;
+    *)
+        echo "exercise: '$path' is not under src/bin/ or exercises/src/bin/" >&2
+        exit 1
+        ;;
+esac
+
+exec cargo run --quiet -p "$pkg" --bin "$bin" "$@"

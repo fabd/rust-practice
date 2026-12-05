@@ -2,3 +2,6 @@
 
 # local files, small tests that dont need tracking
 __*
+
+# local stuff, old files
+.archive/
