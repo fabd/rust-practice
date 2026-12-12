@@ -4,10 +4,12 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+either = { workspace = true }
 rand = { workspace = true }
 
 [workspace]
 members = ["exercises"]
 
 [workspace.dependencies]
-rand = "0.10.1"
+rand = "0.10.5"
+either = "1.19.0"
